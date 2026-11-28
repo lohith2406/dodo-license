@@ -192,7 +192,7 @@ Keychain item resets it.
 |---|---|
 | `VALID-` | activates and stays valid |
 | `REFUNDED-` | activates, then the next recheck revokes it |
-| `USED-` | "already in use on another Mac" |
+| `USED-` | "in use on too many Macs" |
 | `INACTIVE-` | "no longer active" |
 | `OTHER-` | "for a different app" |
 | anything else | "wasn't found" |

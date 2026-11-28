@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Shorter error messages: what happened and one thing to do, nothing more. "In use on another
+  Mac" is now "in use on too many Macs", which is right for any activation limit.
+
 ## 0.1.0
 
 First version.

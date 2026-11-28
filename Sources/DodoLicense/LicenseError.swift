@@ -34,15 +34,15 @@ public enum LicenseError: Error, Equatable, Sendable, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notFound:
-            "That key wasn't found. Copy it again from your purchase email."
+            "That key wasn't found."
         case .inactive:
-            "That key is no longer active. It may have been refunded or expired."
+            "That key is no longer active."
         case .inUseElsewhere:
-            "That key is already in use on another Mac. Deactivate it there, then try again. If you no longer have that Mac, contact support to free the key."
+            "That key is in use on too many Macs. Deactivate it on one, then try again."
         case .wrongProduct:
             "That key is for a different app."
         case .keychainFailed:
-            "Your Keychain couldn't be used. Unlock Keychain Access or allow access when asked, then try again."
+            "Couldn't use your Keychain. Allow access when asked, then try again."
         case .offline:
             "Couldn't reach the license server. Check your connection and try again."
         case .server(let status, let message):
