@@ -32,6 +32,20 @@ public enum LicenseError: Error, Equatable, Sendable, LocalizedError {
     }
 
     public var errorDescription: String? {
+        description(appName: Self.appName)
+    }
+
+    /// The app's name as people see it, for the messages that name it. Nil outside an app
+    /// bundle (tests, command-line tools), where those messages say "this app" instead.
+    static let appName: String? = {
+        guard Bundle.main.bundleURL.pathExtension == "app" else { return nil }
+        let info = Bundle.main.infoDictionary
+        return (info?["CFBundleDisplayName"] as? String) ?? (info?["CFBundleName"] as? String)
+    }()
+
+    /// The sentence for this error, naming `appName` where it helps: a key "isn't for Helix"
+    /// says exactly what's wrong, and macOS's Keychain prompt asks about the app by name.
+    func description(appName: String?) -> String {
         switch self {
         case .notFound:
             "That key wasn't found."
@@ -40,9 +54,9 @@ public enum LicenseError: Error, Equatable, Sendable, LocalizedError {
         case .inUseElsewhere:
             "That key is in use on too many Macs. Deactivate it on one, then try again."
         case .wrongProduct:
-            "That key is for a different app."
+            "That key isn't for \(appName ?? "this app")."
         case .keychainFailed:
-            "Couldn't use your Keychain. Allow access when asked, then try again."
+            "Couldn't use your Keychain. Allow \(appName ?? "this app") when asked, then try again."
         case .offline:
             "Couldn't reach the license server. Check your connection and try again."
         case .server(let status, let message):

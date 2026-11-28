@@ -151,4 +151,10 @@ struct LicenseActivationTests {
             #expect(error.errorDescription?.isEmpty == false)
         }
     }
+
+    @Test func messagesNameTheApp() {
+        #expect(LicenseError.wrongProduct.description(appName: "Helix") == "That key isn't for Helix.")
+        #expect(LicenseError.keychainFailed.description(appName: "Helix") == "Couldn't use your Keychain. Allow Helix when asked, then try again.")
+        #expect(LicenseError.wrongProduct.description(appName: nil) == "That key isn't for this app.", "outside an app bundle")
+    }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The wrong-product and Keychain messages name the app ("That key isn't for Helix.", "Allow
+  Helix when asked"), from its bundle's display name.
+
 ## 0.1.1
 
 - Shorter error messages: what happened and one thing to do, nothing more. "In use on another

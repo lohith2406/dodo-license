@@ -194,7 +194,7 @@ Keychain item resets it.
 | `REFUNDED-` | activates, then the next recheck revokes it |
 | `USED-` | "in use on too many Macs" |
 | `INACTIVE-` | "no longer active" |
-| `OTHER-` | "for a different app" |
+| `OTHER-` | "isn't for {your app}" |
 | anything else | "wasn't found" |
 
 `MockProvider(isOffline: true)` shows your offline states. `Examples/LicenseDemo` is a small
